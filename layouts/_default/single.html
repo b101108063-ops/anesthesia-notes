@@ -1,6 +1,4 @@
 {{ define "main" }}
-<main class="main">
-
 <article class="post-single">
   <header class="post-header">
     {{- $path := .RelPermalink -}}
@@ -35,13 +33,11 @@
   </footer>
 </article>
 
-</main>
-
 <style>
     /* 隱藏 Markdown 內文可能產生的 H1（防止副標題在內文又出現一次） */
     .post-content > h1:first-child { display: none !important; }
 
-    /* 全局內文排版與呼吸感 */
+    /* 全局內文排版 */
     .post-content { font-size: 1.02rem; line-height: 1.7; color: #e5e7eb; }
 
     /* 麻醉學專屬標題樣式 */
@@ -78,8 +74,8 @@
     .post-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.2rem; }
     .post-content li { margin-bottom: 0.5rem; line-height: 1.6; }
 
-    /* 表格質感優化 */
-    .post-content table { width: 100%; border-collapse: collapse; margin: 1.8rem 0; font-size: 0.95rem; background-color: #242526; border-radius: 8px; overflow: hidden; border: 1px solid #38393a; }
+    /* 表格橫向滾動 */
+    .post-content table { display: block; overflow-x: auto; white-space: nowrap; width: 100%; border-collapse: collapse; margin: 1.8rem 0; font-size: 0.95rem; background-color: #242526; border-radius: 8px; border: 1px solid #38393a; }
     .post-content th, .post-content td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #38393a; color: #e5e7eb; }
     .post-content th { background-color: #2a2b2c; color: #3a86ff; font-weight: bold; }
     .post-content tr:last-child td { border-bottom: none; }
@@ -99,17 +95,4 @@
     .post-content strong { color: #60a5fa; font-weight: 600; }
     .post-content em { color: #93c5fd; }
 </style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    var contentHeadings = document.querySelectorAll('.post-content h1, .post-content h2');
-    if (contentHeadings.length > 0) {
-        var firstHeading = contentHeadings[0];
-        var expectedTitle = "{{ .Title }}".trim();
-        if (firstHeading.innerText.trim() === expectedTitle) {
-            firstHeading.style.display = 'none';
-        }
-    }
-});
-</script>
 {{ end }}

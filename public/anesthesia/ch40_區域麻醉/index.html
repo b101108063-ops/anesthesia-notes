@@ -286,8 +286,6 @@ Source: book2.pdf, pages 1120-1171
     </nav>
 </header>
 <main class="main">
-<main class="main">
-
 <article class="post-single">
   <header class="post-header">
         <div class="note-breadcrumb">
@@ -705,8 +703,6 @@ Source: book2.pdf, pages 1120-1171
   </footer>
 </article>
 
-</main>
-
 <style>
      
     .post-content > h1:first-child { display: none !important; }
@@ -749,7 +745,7 @@ Source: book2.pdf, pages 1120-1171
     .post-content li { margin-bottom: 0.5rem; line-height: 1.6; }
 
      
-    .post-content table { width: 100%; border-collapse: collapse; margin: 1.8rem 0; font-size: 0.95rem; background-color: #242526; border-radius: 8px; overflow: hidden; border: 1px solid #38393a; }
+    .post-content table { display: block; overflow-x: auto; white-space: nowrap; width: 100%; border-collapse: collapse; margin: 1.8rem 0; font-size: 0.95rem; background-color: #242526; border-radius: 8px; border: 1px solid #38393a; }
     .post-content th, .post-content td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #38393a; color: #e5e7eb; }
     .post-content th { background-color: #2a2b2c; color: #3a86ff; font-weight: bold; }
     .post-content tr:last-child td { border-bottom: none; }
@@ -769,19 +765,6 @@ Source: book2.pdf, pages 1120-1171
     .post-content strong { color: #60a5fa; font-weight: 600; }
     .post-content em { color: #93c5fd; }
 </style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    var contentHeadings = document.querySelectorAll('.post-content h1, .post-content h2');
-    if (contentHeadings.length > 0) {
-        var firstHeading = contentHeadings[0];
-        var expectedTitle = "Regional Anesthesia".trim();
-        if (firstHeading.innerText.trim() === expectedTitle) {
-            firstHeading.style.display = 'none';
-        }
-    }
-});
-</script>
 
     </main>
     
