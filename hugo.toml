@@ -15,13 +15,13 @@ date = ["date", "publishDate", "lastmod"]
   [[menu.main]]
     identifier = "anesthesia"
     name = "麻醉學"
-    url = "/anesthesia/anesthesia/"
+    url = "anesthesia/"
     weight = 10
 
   [[menu.main]]
     identifier = "search"
     name = "搜尋"
-    url = "/anesthesia/search/"
+    url = "anesthesia/search/"
     weight = 20
 
 [outputs]
