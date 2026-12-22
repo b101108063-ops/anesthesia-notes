@@ -1,6 +1,5 @@
 baseURL = "/anesthesia-notes/"
 locale = "zh-tw"
-theme = "PaperMod"
 
 [frontmatter]
 date = ["date", "publishDate", "lastmod"]
