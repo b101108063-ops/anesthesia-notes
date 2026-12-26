@@ -14,3 +14,4 @@ groups:
 - {name: 藥物, from: 42, to: 53}
 - {name: 監測與生理, from: 54, to: 61}
 - {name: 疼痛、ERAS 與重症, from: 62, to: 68}
+- {name: 安全、設備與恢復室, from: 69, to: 72}
