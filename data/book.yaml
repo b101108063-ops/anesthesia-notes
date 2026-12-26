@@ -11,7 +11,6 @@ groups:
 - {name: 專科麻醉, from: 19, to: 34}
 - {name: 急重症與產科, from: 35, to: 39}
 - {name: 區域與疼痛, from: 40, to: 41}
-- {name: 附錄, from: 42, to: 42}
-- {name: 麻醉藥理, from: 43, to: 53}
+- {name: 藥物, from: 42, to: 53}
 - {name: 監測與生理, from: 54, to: 61}
 - {name: 疼痛、ERAS 與重症, from: 62, to: 68}

@@ -1,4 +1,22 @@
 <script>
+// 手機的寬表格：對齊時扣掉固定的第一欄
+document.querySelectorAll('.table.wide').forEach(function (t) {
+  var cols = [].slice.call(t.querySelectorAll('thead th'));
+  function pad() {
+    t.style.scrollPaddingLeft = t.style.paddingRight = '';
+    var max = t.scrollWidth - t.clientWidth;
+    if (max < 1 || getComputedStyle(cols[0]).position !== 'sticky') return;
+    t.style.scrollPaddingLeft = cols[0].getBoundingClientRect().width + 'px';
+    // 尾端補空白，滑到底也停在欄界
+    var x = t.getBoundingClientRect().left + cols[0].getBoundingClientRect().width - t.scrollLeft;
+    for (var i = 1; i < cols.length; i++) {
+      var stop = cols[i].getBoundingClientRect().left - x;
+      if (stop >= max - 1) { t.style.paddingRight = parseFloat(getComputedStyle(t).paddingRight) + stop - max + 'px'; break; }
+    }
+  }
+  pad(); addEventListener('resize', pad); addEventListener('load', pad);
+  if (document.fonts) document.fonts.ready.then(pad);
+});
 (function () {
   var toc = document.getElementById('toc'), btn = document.getElementById('toc-btn');
   if (!toc.querySelector('a')) { btn.hidden = true; return; }
@@ -9,7 +27,17 @@
 
   var links = [].slice.call(toc.querySelectorAll('a'));
   var heads = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+  var items = links.map(function (a) { return a.parentNode; });
   var cur = -1, queued = false;
+  // 只展開目前這一節的小節
+  function expand(n) {
+    var from = n, on;
+    while (from > 0 && items[from].className.indexOf('sub') > -1) from--;
+    items.forEach(function (li, i) {
+      if (li.className.indexOf('sub') < 0) { on = i === from; li.classList.toggle('in', on); }
+      else li.classList.toggle('on', !!on);
+    });
+  }
   function spy() {
     queued = false;
     var n = 0;
@@ -19,6 +47,9 @@
     if (links[cur]) links[cur].removeAttribute('aria-current');
     links[n].setAttribute('aria-current', 'true');
     cur = n;
+    expand(n);
+    var a = links[n].getBoundingClientRect(), b = toc.getBoundingClientRect();
+    if (a.top < b.top + 60 || a.bottom > b.bottom - 40) toc.scrollTop += a.top - b.top - b.height / 3;
   }
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
   spy();

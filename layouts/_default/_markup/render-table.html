@@ -1,10 +1,13 @@
-{{- $n := 0 -}}{{- $key := false -}}
-{{- range .THead }}{{ $n = len . }}{{ with index . 0 }}{{ $key = hasPrefix (.Text | plainify) "關鍵" }}{{ end }}{{ end -}}
-<div class="table{{ if $key }} key{{ end }}{{ if ge $n 4 }} wide{{ end }}" tabindex="0">
+{{- /* 兩欄且標題只是「內容／說明」時，表頭只留給螢幕閱讀器；只有「-」的說明欄併入前一格 */ -}}
+{{- $n := 0 -}}{{- $key := false -}}{{- $plain := false -}}
+{{- range .THead }}{{ $n = len . }}{{ with index . 0 }}{{ $key = hasPrefix (.Text | plainify) "關鍵" }}{{ end }}
+{{- if eq $n 2 }}{{ $plain = in (slice "內容" "說明") (string (index . 1).Text) }}{{ end }}{{ end -}}
+<div class="table{{ if $key }} key{{ end }}{{ if eq $n 2 }} two{{ end }}{{ if and $plain (not $key) }} plain{{ end }}{{ if ge $n 4 }} wide{{ end }}" tabindex="0">
 <table>
 <thead>{{ range .THead }}<tr>{{ range . }}<th{{ with .Alignment }} style="text-align:{{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}</tr>{{ end }}</thead>
 <tbody>{{ range .TBody }}
-<tr>{{ range . }}<td{{ with .Alignment }} style="text-align:{{ . }}"{{ end }}>{{ .Text }}</td>{{ end }}</tr>{{ end }}
+{{ if and (eq $n 2) (eq (strings.TrimSpace (string (index . 1).Text)) "-") }}<tr><td colspan="2">{{ (index . 0).Text }}</td></tr>
+{{- else }}<tr>{{ range . }}<td{{ with .Alignment }} style="text-align:{{ . }}"{{ end }}>{{ .Text }}</td>{{ end }}</tr>{{ end }}{{ end }}
 </tbody>
 </table>
 </div>

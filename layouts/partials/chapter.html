@@ -9,7 +9,7 @@
 <div class="page">
   <nav class="toc" id="toc" aria-label="本章目錄">
     <ul>
-      {{ range $body.toc }}<li><a href="#{{ .id }}">{{ .t }}</a></li>
+      {{ range $body.toc }}<li{{ if .sub }} class="sub"{{ end }}><a href="#{{ .id }}">{{ .t }}</a></li>
       {{ end }}
     </ul>
   </nav>
