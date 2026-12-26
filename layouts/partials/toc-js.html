@@ -9,7 +9,17 @@
 
   var links = [].slice.call(toc.querySelectorAll('a'));
   var heads = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+  var items = links.map(function (a) { return a.parentNode; });
   var cur = -1, queued = false;
+  // 只展開目前這一節的小節
+  function expand(n) {
+    var from = n, on;
+    while (from > 0 && items[from].className.indexOf('sub') > -1) from--;
+    items.forEach(function (li, i) {
+      if (li.className.indexOf('sub') < 0) { on = i === from; li.classList.toggle('in', on); }
+      else li.classList.toggle('on', !!on);
+    });
+  }
   function spy() {
     queued = false;
     var n = 0;
@@ -19,6 +29,9 @@
     if (links[cur]) links[cur].removeAttribute('aria-current');
     links[n].setAttribute('aria-current', 'true');
     cur = n;
+    expand(n);
+    var a = links[n].getBoundingClientRect(), b = toc.getBoundingClientRect();
+    if (a.top < b.top + 60 || a.bottom > b.bottom - 40) toc.scrollTop += a.top - b.top - b.height / 3;
   }
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
   spy();

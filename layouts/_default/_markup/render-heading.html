@@ -1,4 +1,8 @@
 {{- /* 標題開頭的 emoji 與誤留的「H2 」「H3 」字樣不顯示 */ -}}
 {{- $t := replaceRE `^(?:[\p{So}\x{FE0F}\x{200D}]\s*)+` "" (string .Text) -}}
 {{- $t = replaceRE `^H[2-4]\s+` "" $t -}}
+{{- /* 標題後的英文全名改成小字；縮寫照舊 */ -}}
+{{- with index (findRESubmatch `^(.*\p{Han}.*?)\s*[（(]([A-Z][^（）()\p{Han}]*[a-z]{3}[^（）()\p{Han}]*)[)）]$` $t 1) 0 -}}
+  {{- if not (hasPrefix (index . 2) "Morgan") }}{{ $t = printf "%s <small>%s</small>" (index . 1) (index . 2) }}{{ end -}}
+{{- end -}}
 <h{{ .Level }} id="{{ .Anchor }}">{{ $t | safeHTML }}</h{{ .Level }}>
