@@ -1,4 +1,22 @@
 <script>
+// 手機的寬表格：對齊時扣掉固定的第一欄
+document.querySelectorAll('.table.wide').forEach(function (t) {
+  var cols = [].slice.call(t.querySelectorAll('thead th'));
+  function pad() {
+    t.style.scrollPaddingLeft = t.style.paddingRight = '';
+    var max = t.scrollWidth - t.clientWidth;
+    if (max < 1 || getComputedStyle(cols[0]).position !== 'sticky') return;
+    t.style.scrollPaddingLeft = cols[0].getBoundingClientRect().width + 'px';
+    // 尾端補空白，滑到底也停在欄界
+    var x = t.getBoundingClientRect().left + cols[0].getBoundingClientRect().width - t.scrollLeft;
+    for (var i = 1; i < cols.length; i++) {
+      var stop = cols[i].getBoundingClientRect().left - x;
+      if (stop >= max - 1) { t.style.paddingRight = parseFloat(getComputedStyle(t).paddingRight) + stop - max + 'px'; break; }
+    }
+  }
+  pad(); addEventListener('resize', pad); addEventListener('load', pad);
+  if (document.fonts) document.fonts.ready.then(pad);
+});
 (function () {
   var toc = document.getElementById('toc'), btn = document.getElementById('toc-btn');
   if (!toc.querySelector('a')) { btn.hidden = true; return; }

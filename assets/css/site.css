@@ -205,7 +205,9 @@ mark { background: var(--amber-tint); color: var(--amber); font-weight: 650; }
   .prose .lead { font-size: 1.125rem; }
   .table.key { margin-inline: -1.25rem; padding-inline: .5rem; }
   .table th, .table td { padding-inline: .625rem; }
-  /* 左右滑動時第一欄（藥名）固定 */
+  /* 左右滑動時第一欄（藥名）固定；停下時對齊整欄，劑量不會被切掉一半 */
+  .table.wide { scroll-snap-type: x mandatory; }
+  .table.wide th:not(:first-child) { scroll-snap-align: start; }
   .table.wide :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 var(--soft), 8px 0 8px -4px light-dark(#1c272433, #000000a0); }
   .table.wide th:first-child, .table.wide.key td:first-child { background: var(--tint); }
 }
