@@ -1,6 +1,6 @@
 # 網站設定：書名、首頁分組（只供瀏覽）。新增的章節會自動列入；沒對到分組的會列在「其他」。
 title: 麻醉科學
-sub: 依 Oxford Handbook of Anaesthesia 整理的中文筆記，共 {n} 章
+sub: 依 Oxford Handbook of Anaesthesia 與 Morgan & Mikhail 整理的中文筆記，共 {n} 章
 example: sugammadex 劑量
 order: file
 file_title: true
@@ -12,3 +12,4 @@ groups:
 - {name: 急重症與產科, from: 35, to: 39}
 - {name: 區域與疼痛, from: 40, to: 41}
 - {name: 附錄, from: 42, to: 42}
+- {name: 麻醉藥理, from: 43, to: 53}
