@@ -198,6 +198,10 @@ mark { background: var(--amber-tint); color: var(--amber); font-weight: 650; }
   .toc.open { display: block; }
   .toc a { padding: .625rem 0; }
 }
+/* 手機、平板：用系統字型，英數、符號與中文粗細一致 */
+@media (max-width: 60rem) {
+  body { font-family: -apple-system, system-ui, Roboto, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", sans-serif; }
+}
 @media (max-width: 40rem) {
   .index { margin-top: 2.75rem; }
   .index a { padding: .5625rem 0; }
